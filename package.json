@@ -76,5 +76,8 @@
     "typescript-eslint": "^8.74.0",
     "vitest": "^4.1.12"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "resolutions": {
+    "tsup/esbuild": "^0.28.2"
+  }
 }

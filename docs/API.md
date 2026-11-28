@@ -596,7 +596,7 @@ Locale a usar. Default: locale global de `setDefaultLocale`.
 
 ### PreciseDeltaOptions
 
-Defined in: [time/preciseDelta.ts:20](https://github.com/oGabrielSilva/decifra.js/blob/main/src/time/preciseDelta.ts#L20)
+Defined in: [time/preciseDelta.ts:12](https://github.com/oGabrielSilva/decifra.js/blob/main/src/time/preciseDelta.ts#L12)
 
 #### Properties
 
@@ -606,7 +606,7 @@ Defined in: [time/preciseDelta.ts:20](https://github.com/oGabrielSilva/decifra.j
 format?: (value) => string;
 ```
 
-Defined in: [time/preciseDelta.ts:32](https://github.com/oGabrielSilva/decifra.js/blob/main/src/time/preciseDelta.ts#L32)
+Defined in: [time/preciseDelta.ts:24](https://github.com/oGabrielSilva/decifra.js/blob/main/src/time/preciseDelta.ts#L24)
 
 Formato customizado aplicado apenas ao último valor quando fracionário.
 
@@ -626,7 +626,7 @@ Formato customizado aplicado apenas ao último valor quando fracionário.
 locale?: LocaleId;
 ```
 
-Defined in: [time/preciseDelta.ts:22](https://github.com/oGabrielSilva/decifra.js/blob/main/src/time/preciseDelta.ts#L22)
+Defined in: [time/preciseDelta.ts:14](https://github.com/oGabrielSilva/decifra.js/blob/main/src/time/preciseDelta.ts#L14)
 
 Locale a usar. Default: locale global de `setDefaultLocale`.
 
@@ -636,7 +636,7 @@ Locale a usar. Default: locale global de `setDefaultLocale`.
 minimumUnit?: PreciseDeltaUnit;
 ```
 
-Defined in: [time/preciseDelta.ts:24](https://github.com/oGabrielSilva/decifra.js/blob/main/src/time/preciseDelta.ts#L24)
+Defined in: [time/preciseDelta.ts:16](https://github.com/oGabrielSilva/decifra.js/blob/main/src/time/preciseDelta.ts#L16)
 
 Unidade mínima a considerar. Default `'second'`.
 
@@ -646,7 +646,7 @@ Unidade mínima a considerar. Default `'second'`.
 suppress?: readonly PreciseDeltaUnit[];
 ```
 
-Defined in: [time/preciseDelta.ts:30](https://github.com/oGabrielSilva/decifra.js/blob/main/src/time/preciseDelta.ts#L30)
+Defined in: [time/preciseDelta.ts:22](https://github.com/oGabrielSilva/decifra.js/blob/main/src/time/preciseDelta.ts#L22)
 
 Unidades a omitir. Default `['week']` — humanize Python não tem semana na
 hierarquia, então semanas sempre seriam absorvidas em dias. Passe `[]`
@@ -1146,7 +1146,7 @@ ordinal(1, { locale: 'pt-BR', gender: 'female' }) // "1ª"
 function preciseDelta(delta, opts?): string
 ```
 
-Defined in: [time/preciseDelta.ts:75](https://github.com/oGabrielSilva/decifra.js/blob/main/src/time/preciseDelta.ts#L75)
+Defined in: [time/preciseDelta.ts:67](https://github.com/oGabrielSilva/decifra.js/blob/main/src/time/preciseDelta.ts#L67)
 
 Duração detalhada em múltiplas unidades, conectadas por separador e
 conjunção localizados ("2 days, 1 hour and 33 seconds").
