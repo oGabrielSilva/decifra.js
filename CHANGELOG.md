@@ -2,6 +2,20 @@
 
 Todas as mudanças notáveis vão neste arquivo, no formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), com versionamento [SemVer](https://semver.org/lang/pt-BR/spec/v2.0.0.html).
 
+## [0.3.1] - 2026-11-28
+
+Sem mudança no código publicado: só ferramentas de desenvolvimento, CI e documentação.
+
+### Mudou
+
+- No CI, `actions/checkout` e `actions/setup-node` passaram para a v5, porque a v4 usava o Node 20 interno, já descontinuado nos runners do GitHub.
+- O tsup agora usa o esbuild 0.28.2 (via `resolutions`), que corrige o GHSA-g7r4-m6w7-qqqr (leitura de arquivos pelo servidor de desenvolvimento no Windows).
+- O aviso GHSA-g3hv-75wg-m249 do minimatch fica ignorado no `yarn npm audit`. Só o typedoc usa o minimatch, e só com os globs fixos do `typedoc.json`. O typedoc 0.28 não funciona com o minimatch 11, que traz a correção.
+
+### Corrigido
+
+- `docs/API.md`: números de linha de `preciseDelta` desatualizados.
+
 ## [0.3.0] - 2026-11-28
 
 ### Corrigido
