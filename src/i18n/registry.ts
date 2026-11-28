@@ -10,7 +10,9 @@ const registry = new Map<LocaleId, LocaleStrings>([
 export function getLocale(id: LocaleId): LocaleStrings {
   const strings = registry.get(id)
   if (!strings) {
-    throw new Error(`Locale "${id}" is not registered`)
+    throw new RangeError(
+      `Locale "${String(id)}" is not registered. Available: ${listLocales().join(', ')}`,
+    )
   }
   return strings
 }

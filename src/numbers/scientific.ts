@@ -1,6 +1,7 @@
 import { resolveLocale } from '../defaults.js'
 import type { LocaleId } from '../i18n/types.js'
 import { getNumberFormat } from '../util/intl-cache.js'
+import { assertFractionDigits } from '../util/validate.js'
 
 export interface ScientificOptions {
   locale?: LocaleId
@@ -31,10 +32,11 @@ const SUPERSCRIPT: Record<string, string> = {
  * intencional do upstream.
  */
 export function scientific(value: number, opts: ScientificOptions = {}): string {
+  const precision = opts.precision ?? 2
+  assertFractionDigits('precision', precision)
   if (!Number.isFinite(value)) return String(value)
 
   const locale = resolveLocale(opts.locale)
-  const precision = opts.precision ?? 2
 
   const parts = getNumberFormat(locale, {
     notation: 'scientific',

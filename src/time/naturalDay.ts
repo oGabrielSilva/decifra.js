@@ -31,6 +31,7 @@ export function naturalDay(value: Date | number, opts: NaturalDayOptions = {}): 
   const time = getLocale(locale).time
   const date = value instanceof Date ? value : new Date(value)
   const now = opts.now ?? new Date()
+  if (Number.isNaN(date.getTime()) || Number.isNaN(now.getTime())) return 'Invalid Date'
 
   const diff = calendarDayDifference(date, now)
   if (diff === 0) return time.today

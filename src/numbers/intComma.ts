@@ -1,6 +1,7 @@
 import { resolveLocale } from '../defaults.js'
 import type { LocaleId } from '../i18n/types.js'
 import { getNumberFormat } from '../util/intl-cache.js'
+import { assertFractionDigits } from '../util/validate.js'
 
 export interface IntCommaOptions {
   /** Locale a usar. Default: locale global de `setDefaultLocale`. */
@@ -20,6 +21,7 @@ export interface IntCommaOptions {
  * ```
  */
 export function intComma(value: number, opts: IntCommaOptions = {}): string {
+  if (opts.ndigits !== undefined) assertFractionDigits('ndigits', opts.ndigits)
   if (!Number.isFinite(value)) return String(value)
 
   const locale = resolveLocale(opts.locale)

@@ -24,6 +24,7 @@ export function naturalDate(value: Date | number, opts: NaturalDateOptions = {})
   const locale = resolveLocale(opts.locale)
   const date = value instanceof Date ? value : new Date(value)
   const now = opts.now ?? new Date()
+  if (Number.isNaN(date.getTime()) || Number.isNaN(now.getTime())) return 'Invalid Date'
 
   const monthsAway = Math.abs(
     (now.getFullYear() - date.getFullYear()) * 12 + (now.getMonth() - date.getMonth()),

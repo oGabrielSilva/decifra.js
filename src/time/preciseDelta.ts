@@ -80,7 +80,9 @@ export function preciseDelta(delta: Delta, opts: PreciseDeltaOptions = {}): stri
   const activeUnits = UNIT_ORDER.slice(0, minIdx + 1).filter((u) => !suppress.has(u))
   if (activeUnits.length === 0) activeUnits.push(minimumUnit)
 
-  let remainingUs = Math.round(Math.abs(toMilliseconds(delta)) * 1000)
+  const ms = toMilliseconds(delta)
+  if (!Number.isFinite(ms)) return String(ms)
+  let remainingUs = Math.round(Math.abs(ms) * 1000)
   if (opts.format === undefined) {
     // O formato padrão exibe 2 casas da última unidade. Arredondar o total
     // nessa precisão antes de distribuir faz 59,999 s virar "1 minuto"

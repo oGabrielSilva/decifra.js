@@ -26,12 +26,20 @@ export function naturalTime(value: Date | Duration, opts: NaturalTimeOptions = {
   const locale = resolveLocale(opts.locale)
   const time = getLocale(locale).time
 
+  if (typeof value !== 'object' || value === null) {
+    throw new TypeError(
+      'naturalTime expects a Date or a Duration; use new Date(timestamp) or { seconds, minutes, ... }',
+    )
+  }
+
   let pastMs: number
   if (value instanceof Date) {
     const ref = (opts.now ?? new Date()).getTime()
     pastMs = ref - value.getTime()
+    if (Number.isNaN(pastMs)) return 'Invalid Date'
   } else {
     pastMs = toMilliseconds(value)
+    if (!Number.isFinite(pastMs)) return String(pastMs)
     if (opts.future === true) pastMs = -pastMs
   }
 

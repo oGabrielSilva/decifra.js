@@ -16,10 +16,12 @@ export interface FractionalOptions {
  * ```
  */
 export function fractional(value: number, opts: FractionalOptions = {}): string {
+  const maxDenom = opts.maxDenominator ?? 1000
+  if (!(maxDenom >= 1)) {
+    throw new RangeError(`maxDenominator must be >= 1, got ${maxDenom}`)
+  }
   if (!Number.isFinite(value)) return String(value)
   if (Number.isInteger(value)) return String(value)
-
-  const maxDenom = opts.maxDenominator ?? 1000
   const [rawNum, rawDen] = limitDenominator(value, maxDenom)
   const divisor = gcd(Math.abs(rawNum), rawDen)
   const num = rawNum / divisor

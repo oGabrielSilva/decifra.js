@@ -1,3 +1,4 @@
+import { getLocale } from './i18n/registry.js'
 import type { LocaleId } from './i18n/types.js'
 
 let defaultLocale: LocaleId = 'en'
@@ -10,6 +11,8 @@ export function getDefaultLocale(): LocaleId {
 /**
  * Define o locale global, usado quando uma função não recebe `opts.locale`.
  *
+ * @throws {RangeError} Se o locale não estiver registrado (`'en'` ou `'pt-BR'`).
+ *
  * @example
  * ```ts
  * setDefaultLocale('pt-BR')
@@ -17,10 +20,17 @@ export function getDefaultLocale(): LocaleId {
  * ```
  */
 export function setDefaultLocale(id: LocaleId): void {
+  getLocale(id)
   defaultLocale = id
 }
 
-/** @internal */
+/**
+ * Resolve o locale da chamada e valida que ele está registrado.
+ *
+ * @internal
+ */
 export function resolveLocale(id: LocaleId | undefined): LocaleId {
-  return id ?? defaultLocale
+  if (id === undefined) return defaultLocale
+  getLocale(id)
+  return id
 }

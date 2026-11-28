@@ -33,6 +33,7 @@ export function naturalDelta(delta: Delta, opts: NaturalDeltaOptions = {}): stri
   const locale = resolveLocale(opts.locale)
   const time = getLocale(locale).time
   const ms = toMilliseconds(delta)
+  if (!Number.isFinite(ms)) return String(ms)
   const abs = Math.abs(ms)
   const minimumUnit = opts.minimumUnit ?? 'seconds'
   const includeMonths = opts.months ?? true
