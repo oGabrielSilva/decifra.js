@@ -2,6 +2,7 @@ import { resolveLocale } from '../defaults.js'
 import { getLocale } from '../i18n/registry.js'
 import type { LocaleId } from '../i18n/types.js'
 import { getNumberFormat } from '../util/intl-cache.js'
+import { plainNumber } from '../util/number.js'
 import { isDisplayedOne } from '../util/plural.js'
 
 export interface IntWordOptions {
@@ -29,7 +30,7 @@ export function intWord(value: number, opts: IntWordOptions = {}): string {
   const locale = resolveLocale(opts.locale)
   const abs = Math.abs(value)
 
-  if (abs < 1000) return String(value)
+  if (abs < 1000) return plainNumber(value, locale)
 
   const scales = getLocale(locale).intWordScales
   let index = 0

@@ -1,3 +1,4 @@
+import { plainInteger } from '../../util/number.js'
 import type { LocaleStrings } from '../types.js'
 
 export const ptBR: LocaleStrings = {
@@ -39,6 +40,6 @@ export const ptBR: LocaleStrings = {
   ],
   ordinal(value, gender) {
     const suffix = gender === 'female' ? 'ª' : 'º'
-    return `${value}${suffix}`
+    return `${plainInteger(value)}${suffix}`
   },
 }

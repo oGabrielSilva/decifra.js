@@ -30,6 +30,8 @@ export function intComma(value: number, opts: IntCommaOptions = {}): string {
   // explicitado, alinhando com o comportamento de humanize Python.
   const options: Intl.NumberFormatOptions = {
     useGrouping: true,
+    // Esconde o sinal de zero negativo (-0, -0.001 com ndigits 2).
+    signDisplay: 'negative',
     maximumFractionDigits: opts.ndigits ?? 20,
   }
   if (opts.ndigits !== undefined) options.minimumFractionDigits = opts.ndigits

@@ -59,3 +59,9 @@ describe('apNumber', () => {
     })
   })
 })
+
+describe('apNumber: números enormes', () => {
+  it('não usa notação exponencial', () => {
+    expect(apNumber(1e21)).toBe('1000000000000000000000')
+  })
+})

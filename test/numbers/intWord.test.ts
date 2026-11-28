@@ -117,3 +117,10 @@ describe('intWord: arredondamento na fronteira de escala', () => {
     expect(intWord(999_940, { locale: 'pt-BR' })).toBe('999,9 mil')
   })
 })
+
+describe('intWord: abaixo de mil', () => {
+  it('localiza o separador decimal', () => {
+    expect(intWord(999.5, { locale: 'pt-BR' })).toBe('999,5')
+    expect(intWord(-12.25)).toBe('-12.25')
+  })
+})

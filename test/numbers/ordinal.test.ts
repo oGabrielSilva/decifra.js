@@ -87,3 +87,10 @@ describe('ordinal', () => {
     })
   })
 })
+
+describe('ordinal: números enormes', () => {
+  it('não usa notação exponencial', () => {
+    expect(ordinal(1e21)).toBe('1000000000000000000000th')
+    expect(ordinal(1e21, { locale: 'pt-BR' })).toBe('1000000000000000000000º')
+  })
+})

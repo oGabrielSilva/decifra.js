@@ -1,3 +1,4 @@
+import { plainInteger } from '../../util/number.js'
 import type { LocaleStrings } from '../types.js'
 
 const ordinalSuffixes: Record<Intl.LDMLPluralRule, string> = {
@@ -50,6 +51,6 @@ export const en: LocaleStrings = {
   ],
   ordinal(value) {
     const category = ordinalPlural.select(Math.abs(value))
-    return `${value}${ordinalSuffixes[category]}`
+    return `${plainInteger(value)}${ordinalSuffixes[category]}`
   },
 }

@@ -47,3 +47,18 @@ describe('clamp', () => {
     expect(clamp(42, { format: () => '' })).toBe('')
   })
 })
+
+describe('clamp: locale', () => {
+  it('formato padrão localiza o decimal em pt-BR', () => {
+    expect(clamp(0.5, { locale: 'pt-BR' })).toBe('0,5')
+    expect(clamp(0.0001, { floor: 0.01, locale: 'pt-BR' })).toBe('<0,01')
+  })
+
+  it('en continua igual a String(n), sem agrupar milhar', () => {
+    expect(clamp(1234.5)).toBe('1234.5')
+  })
+
+  it('format customizado ignora locale', () => {
+    expect(clamp(0.5, { locale: 'pt-BR', format: (n) => n.toFixed(2) })).toBe('0.50')
+  })
+})

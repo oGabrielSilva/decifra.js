@@ -76,3 +76,9 @@ describe('scientific', () => {
     })
   })
 })
+
+describe('scientific: zero negativo', () => {
+  it('-0 vira 0', () => {
+    expect(scientific(-0, { locale: 'pt-BR' })).toBe('0,00 × 10⁰')
+  })
+})

@@ -40,6 +40,7 @@ export function scientific(value: number, opts: ScientificOptions = {}): string 
 
   const parts = getNumberFormat(locale, {
     notation: 'scientific',
+    signDisplay: 'negative',
     minimumFractionDigits: precision,
     maximumFractionDigits: precision,
   }).formatToParts(value)

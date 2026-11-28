@@ -75,3 +75,9 @@ describe('intComma', () => {
     })
   })
 })
+
+describe('intComma: zero negativo', () => {
+  it('-0 vira 0', () => {
+    expect(intComma(-0, { locale: 'pt-BR' })).toBe('0')
+  })
+})
