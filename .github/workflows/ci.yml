@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn format:check
+      - run: yarn lint
+      - run: yarn typecheck
+      - run: yarn test:run
+      - run: yarn build
+      - run: yarn check:pkg
+      - name: require(esm) e import do pacote construído
+        if: matrix.node != 20
+        run: |
+          node -e "const d = require('./dist/index.js'); if (d.intComma(1234) !== '1,234') process.exit(1)"
+          node --input-type=module -e "import { intComma } from 'decifra.js'; if (intComma(1234, { locale: 'pt-BR' }) !== '1.234') process.exit(1)"

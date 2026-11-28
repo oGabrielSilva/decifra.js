@@ -8,8 +8,10 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    }
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist"
@@ -25,7 +27,9 @@
     "format:check": "prettier --check .",
     "demo": "tsx scripts/demo.ts",
     "cli": "tsx scripts/cli.ts",
-    "docs": "typedoc"
+    "docs": "typedoc && prettier --write docs/API.md",
+    "check:pkg": "publint --strict --pack npm",
+    "prepublishOnly": "yarn lint && yarn typecheck && yarn test:run && yarn build && yarn check:pkg"
   },
   "keywords": [
     "humanize",
@@ -33,14 +37,16 @@
     "i18n",
     "pt-br",
     "intl",
-    "naturaltime",
-    "naturalsize",
-    "intcomma",
+    "naturalTime",
+    "naturalSize",
+    "intComma",
+    "intWord",
     "ordinal",
-    "decifra",
-    "naturaldelta",
-    "naturalday",
-    "fractional"
+    "preciseDelta",
+    "naturalDelta",
+    "naturalDay",
+    "fractional",
+    "decifra"
   ],
   "author": "Gabriel Silva",
   "license": "MIT",
@@ -51,23 +57,24 @@
   "homepage": "https://github.com/oGabrielSilva/decifra.js#readme",
   "bugs": "https://github.com/oGabrielSilva/decifra.js/issues",
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "packageManager": "yarn@4.6.0",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/node": "^25.8.0",
-    "@vitest/coverage-v8": "^4.1.6",
-    "eslint": "^10.4.0",
-    "eslint-config-prettier": "^10.1.8",
-    "prettier": "^3.8.3",
+    "@types/node": "^25.9.12",
+    "@vitest/coverage-v8": "^4.1.12",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "prettier": "^3.10.1",
+    "publint": "^0.3",
     "tsup": "^8.5.1",
-    "tsx": "^4.22.0",
-    "typedoc": "^0.28.19",
-    "typedoc-plugin-markdown": "^4.11.0",
+    "tsx": "^4.23.15",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.1",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.59.3",
-    "vitest": "^4.1.6"
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^4.1.12"
   },
   "sideEffects": false
 }

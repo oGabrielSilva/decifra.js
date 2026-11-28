@@ -17,3 +17,6 @@ dist
 
 # node_modules (nodeLinker: node-modules)
 node_modules
+
+# Coverage
+coverage
