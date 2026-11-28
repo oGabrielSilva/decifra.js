@@ -1,6 +1,6 @@
 {
   "name": "decifra.js",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Formatação humanizada de números, datas, tamanhos e durações para JavaScript e TypeScript. pt-BR de primeira classe.",
   "type": "module",
   "main": "./dist/index.js",
@@ -29,7 +29,7 @@
     "cli": "tsx scripts/cli.ts",
     "docs": "typedoc && prettier --write docs/API.md",
     "check:pkg": "publint --strict --pack npm",
-    "prepublishOnly": "yarn lint && yarn typecheck && yarn test:run && yarn build && yarn check:pkg"
+    "prepublishOnly": "npm run lint && npm run typecheck && npm run test:run && npm run build && npm run check:pkg"
   },
   "keywords": [
     "humanize",
