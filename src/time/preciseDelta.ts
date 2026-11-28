@@ -7,15 +7,7 @@ import { DAY, HOUR, MINUTE, MONTH, SECOND, WEEK, YEAR, toMilliseconds } from './
 import type { Delta } from './duration.js'
 
 export type PreciseDeltaUnit =
-  | 'year'
-  | 'month'
-  | 'week'
-  | 'day'
-  | 'hour'
-  | 'minute'
-  | 'second'
-  | 'millisecond'
-  | 'microsecond'
+  'year' | 'month' | 'week' | 'day' | 'hour' | 'minute' | 'second' | 'millisecond' | 'microsecond'
 
 export interface PreciseDeltaOptions {
   /** Locale a usar. Default: locale global de `setDefaultLocale`. */
@@ -67,7 +59,9 @@ const UNIT_US: Record<PreciseDeltaUnit, number> = {
  * preciseDelta({ days: 2, seconds: 3633 })                                   // "2 days, 1 hour and 33 seconds"
  * preciseDelta({ days: 2, seconds: 3633 }, { locale: 'pt-BR' })              // "2 dias, 1 hora e 33 segundos"
  * preciseDelta({ minutes: 1 })                                               // "1 minute"
- * preciseDelta({ seconds: 33, ms: 123 }, { minimumUnit: 'millisecond' })     // "33 seconds and 123 milliseconds"
+ * preciseDelta({ seconds: 90 }, { locale: 'pt-BR', minimumUnit: 'minute' })  // "1,5 minutos"
+ * preciseDelta(NaN)                                                          // "NaN"
+ * preciseDelta({ seconds: 33, milliseconds: 123 }, { minimumUnit: 'millisecond' }) // "33 seconds and 123 milliseconds"
  * ```
  */
 export function preciseDelta(delta: Delta, opts: PreciseDeltaOptions = {}): string {

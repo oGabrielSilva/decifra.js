@@ -1,11 +1,14 @@
 export interface FractionalOptions {
-  /** Limite superior do denominador na aproximação. Default `1000`. */
+  /** Limite superior do denominador na aproximação, `>= 1`. Default `1000`. */
   maxDenominator?: number
 }
 
 /**
  * Aproxima um número decimal como fração comum reduzida (algoritmo de
  * frações contínuas, equivalente a `Fraction.limit_denominator` do Python).
+ * Não depende de locale: a saída só tem dígitos, espaço e barra.
+ *
+ * @throws {RangeError} Se `maxDenominator` for menor que 1.
  *
  * @example
  * ```ts

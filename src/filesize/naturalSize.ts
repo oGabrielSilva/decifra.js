@@ -4,6 +4,7 @@ import type { LocaleId } from '../i18n/types.js'
 import { getNumberFormat } from '../util/intl-cache.js'
 
 export interface NaturalSizeOptions {
+  /** Locale a usar. Default: locale global de `setDefaultLocale`. */
   locale?: LocaleId
   /** Usa base 1024 com sufixos IEC (`KiB`, `MiB`, ...). Default `false`. */
   binary?: boolean
@@ -21,11 +22,21 @@ const BINARY_SUFFIXES = ['KiB', 'MiB', 'GiB', 'TiB', 'PiB', 'EiB', 'ZiB', 'YiB']
 const GNU_SUFFIXES = ['K', 'M', 'G', 'T', 'P', 'E', 'Z', 'Y'] as const
 
 /**
- * Tamanho de arquivo humanizado.
+ * Tamanho de arquivo humanizado. Abaixo de 1 kB (ou 1 KiB) mostra bytes
+ * inteiros (frações são truncadas). Quando a mantissa arredondada chega à
+ * base, sobe de unidade (999.950 bytes → "1.0 MB").
  *
  * Valores acima de ~9 × 10¹⁵ bytes (próximo de `Number.MAX_SAFE_INTEGER`)
  * sofrem perda de precisão pela aritmética fp64, mas a mantissa renderizada
  * com 1 casa decimal mascara o erro na prática.
+ *
+ * @example
+ * ```ts
+ * naturalSize(3_000_000)                                  // "3.0 MB"
+ * naturalSize(5_242_880, { binary: true, locale: 'pt-BR' }) // "5,0 MiB"
+ * naturalSize(1_048_576, { gnu: true })                   // "1.0M"
+ * naturalSize(1, { locale: 'pt-BR' })                     // "1 byte"
+ * ```
  */
 export function naturalSize(value: number, opts: NaturalSizeOptions = {}): string {
   if (!Number.isFinite(value)) return String(value)

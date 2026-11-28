@@ -7,20 +7,37 @@ import { naturalDelta } from './naturalDelta.js'
 import type { MinimumTimeUnit } from './naturalDelta.js'
 
 export interface NaturalTimeOptions {
+  /** Locale a usar. Default: locale global de `setDefaultLocale`. */
   locale?: LocaleId
+  /** Data de referência para `Date`. Default `new Date()`. Use para testes determinísticos. */
   now?: Date
+  /** Com `Duration`, trata o delta como futuro ("em 5 minutos"). Ignorado com `Date`. */
   future?: boolean
+  /** Unidade mínima, repassada a `naturalDelta`. Default `'seconds'`. */
   minimumUnit?: MinimumTimeUnit
+  /** Repassado a `naturalDelta`. Default `true`. */
   months?: boolean
 }
 
 /**
- * Render relative time ("an hour ago", "in a minute").
+ * Tempo relativo localizado ("há 3 minutos", "em um minuto", "an hour ago").
  *
  * Aceita `Date` (referência absoluta, comparada com `opts.now ?? new Date()`)
  * ou `Duration` (delta explícito; positivo = passado, ou ative `future: true`).
  * Não aceita `number` para evitar ambiguidade timestamp/delta — use
  * `new Date(timestamp)` ou `{ seconds, minutes, hours, ... }`.
+ *
+ * Data inválida devolve `"Invalid Date"`; `Duration` não finita devolve
+ * `String(ms)` (`"NaN"`, `"Infinity"`).
+ *
+ * @throws {TypeError} Se receber algo que não é `Date` nem `Duration` (por exemplo, um `number`).
+ *
+ * @example
+ * ```ts
+ * naturalTime(new Date(Date.now() - 180_000), { locale: 'pt-BR' })   // "há 3 minutos"
+ * naturalTime({ minutes: 1 }, { future: true, locale: 'pt-BR' })      // "em um minuto"
+ * naturalTime({ hours: 1 })                                           // "an hour ago"
+ * ```
  */
 export function naturalTime(value: Date | Duration, opts: NaturalTimeOptions = {}): string {
   const locale = resolveLocale(opts.locale)

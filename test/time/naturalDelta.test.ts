@@ -114,9 +114,7 @@ describe('naturalDelta: arredondamento na fronteira de unidade', () => {
   })
 
   it('999,6 ms vira um segundo', () => {
-    expect(naturalDelta(999.6, { locale: 'pt-BR', minimumUnit: 'milliseconds' })).toBe(
-      'um segundo',
-    )
+    expect(naturalDelta(999.6, { locale: 'pt-BR', minimumUnit: 'milliseconds' })).toBe('um segundo')
   })
 
   it('microseconds mostra milissegundos a partir de 1 ms (como humanize)', () => {

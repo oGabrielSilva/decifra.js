@@ -19,6 +19,7 @@ export interface NaturalDeltaOptions {
 /**
  * Duração na maior unidade não trivial ("16 minutes", "a year", "a moment").
  * Não inclui prefixo de tempo relativo — para isso use `naturalTime`.
+ * Delta não finito devolve `String(ms)` (`"NaN"`, `"Infinity"`).
  *
  * @example
  * ```ts

@@ -18,11 +18,11 @@ naturalTime(new Date(Date.now() - 180_000)) // "há 3 minutos"
 yarn add decifra.js
 ```
 
-Requer Node 18+. Apenas ESM.
+Requer Node 20+. Pacote ESM; no Node 20.19+ e 22.12+ também funciona com `require('decifra.js')`.
 
 ## Locale
 
-Toda função aceita `{ locale?: 'en' | 'pt-BR' }`. Sem opção, usa o default global (inicia em `'en'`).
+Toda função que produz texto localizado aceita `{ locale?: 'en' | 'pt-BR' }`. A única exceção é `fractional`, cuja saída (`"1 1/2"`) não depende de idioma. Sem a opção, vale o default global, que começa em `'en'`. Um locale não registrado lança `RangeError`, tanto em `setDefaultLocale` quanto por chamada.
 
 ```ts
 import { intComma, setDefaultLocale } from 'decifra.js'
@@ -34,14 +34,26 @@ setDefaultLocale('pt-BR')
 intComma(1234) // "1.234"
 ```
 
+## Entradas inválidas
+
+- Valores inválidos não lançam erro: devolvem `String(valor)`. `NaN` e `Infinity` viram `"NaN"` e `"Infinity"`, e uma `Date` inválida vira `"Invalid Date"`.
+- Opções inválidas lançam `RangeError`: `ndigits` e `precision` fora de 0 a 100, `maxDenominator` menor que 1, locale não registrado.
+- `naturalTime` com um `number` lança `TypeError`, porque o número pode ser timestamp ou delta. Use `new Date(ts)` ou `{ seconds, minutes, ... }`.
+
+```ts
+naturalDelta(NaN) // "NaN"
+naturalDay(new Date('x')) // "Invalid Date"
+intComma(1, { ndigits: -1 }) // RangeError
+```
+
 ## API resumida
 
-| Categoria | Funções |
-| --- | --- |
-| Números | `intComma`, `intWord`, `ordinal`, `apNumber`, `fractional`, `scientific`, `clamp` |
-| Tamanho | `naturalSize` (SI, IEC binário, GNU) |
-| Tempo / data | `naturalDelta`, `naturalTime`, `naturalDay`, `naturalDate`, `preciseDelta` |
-| Locale | `setDefaultLocale`, `getDefaultLocale` |
+| Categoria    | Funções                                                                           |
+| ------------ | --------------------------------------------------------------------------------- |
+| Números      | `intComma`, `intWord`, `ordinal`, `apNumber`, `fractional`, `scientific`, `clamp` |
+| Tamanho      | `naturalSize` (SI, IEC binário, GNU)                                              |
+| Tempo / data | `naturalDelta`, `naturalTime`, `naturalDay`, `naturalDate`, `preciseDelta`        |
+| Locale       | `setDefaultLocale`, `getDefaultLocale`                                            |
 
 **Documentação completa de cada função, opção e tipo: [`docs/API.md`](./docs/API.md).**
 

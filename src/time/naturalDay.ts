@@ -17,7 +17,8 @@ const DEFAULT_FORMAT: Intl.DateTimeFormatOptions = { month: 'short', day: '2-dig
 
 /**
  * Retorna "hoje", "ontem", "amanhã" (localizado) para datas próximas.
- * Caso contrário formata a data via `Intl.DateTimeFormat`.
+ * Caso contrário formata a data via `Intl.DateTimeFormat`. Data inválida
+ * devolve `"Invalid Date"`.
  *
  * @example
  * ```ts

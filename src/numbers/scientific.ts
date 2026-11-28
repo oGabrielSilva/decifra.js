@@ -4,7 +4,9 @@ import { getNumberFormat } from '../util/intl-cache.js'
 import { assertFractionDigits } from '../util/validate.js'
 
 export interface ScientificOptions {
+  /** Locale a usar. Default: locale global de `setDefaultLocale`. */
   locale?: LocaleId
+  /** Casas decimais da mantissa, inteiro de 0 a 100. Default `2`. */
   precision?: number
 }
 
@@ -30,6 +32,15 @@ const SUPERSCRIPT: Record<string, string> = {
  * humanize Python emite. É o glifo correto para multiplicação matemática
  * e é o que LaTeX, Wikipedia e a literatura científica usam. Divergência
  * intencional do upstream.
+ *
+ * @throws {RangeError} Se `precision` não for inteiro entre 0 e 100.
+ *
+ * @example
+ * ```ts
+ * scientific(500)                               // "5.00 × 10²"
+ * scientific(0.0001, { locale: 'pt-BR' })       // "1,00 × 10⁻⁴"
+ * scientific(1234, { precision: 0 })            // "1 × 10³"
+ * ```
  */
 export function scientific(value: number, opts: ScientificOptions = {}): string {
   const precision = opts.precision ?? 2

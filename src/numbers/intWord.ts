@@ -14,7 +14,8 @@ export interface IntWordOptions {
 
 /**
  * Converte um número grande em texto com escala (mil, milhão, bilhão, …).
- * Valores abaixo de 1000 retornam como string sem escala.
+ * Valores abaixo de 1000 retornam sem escala, com o separador decimal do
+ * locale. Quando a mantissa arredondada chega a 1000, sobe de escala.
  *
  * @example
  * ```ts

@@ -17,5 +17,6 @@
   "expandObjects": true,
   "parametersFormat": "table",
   "outputFileStrategy": "modules",
-  "intentionallyNotExported": ["ApNumberTable", "ByteWords", "IntWordScale", "TimeWords"]
+  "intentionallyNotExported": ["ApNumberTable", "ByteWords", "IntWordScale", "TimeWords"],
+  "gitRevision": "main"
 }

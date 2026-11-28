@@ -6,12 +6,14 @@ import { assertFractionDigits } from '../util/validate.js'
 export interface IntCommaOptions {
   /** Locale a usar. Default: locale global de `setDefaultLocale`. */
   locale?: LocaleId
-  /** Número de casas decimais (fixas). Se omitido, preserva o original. */
+  /** Casas decimais fixas, inteiro de 0 a 100. Se omitido, preserva o original. */
   ndigits?: number
 }
 
 /**
  * Formata um número com separador de milhares localizado.
+ *
+ * @throws {RangeError} Se `ndigits` não for inteiro entre 0 e 100.
  *
  * @example
  * ```ts

@@ -48,10 +48,7 @@ describe('preciseDelta', () => {
 
     it('microssegundos sem drift de ponto flutuante', () => {
       expect(
-        preciseDelta(
-          { milliseconds: 1, microseconds: 234 },
-          { minimumUnit: 'microsecond' },
-        ),
+        preciseDelta({ milliseconds: 1, microseconds: 234 }, { minimumUnit: 'microsecond' }),
       ).toBe('1 millisecond and 234 microseconds')
     })
   })
