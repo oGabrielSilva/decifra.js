@@ -91,3 +91,14 @@ describe('intWord', () => {
     })
   })
 })
+
+describe('intWord: plural pelo valor exibido', () => {
+  it('pt-BR 1,0 milhão quando a mantissa exibida é 1,0', () => {
+    expect(intWord(1_040_000, { locale: 'pt-BR' })).toBe('1,0 milhão')
+    expect(intWord(-1_040_000, { locale: 'pt-BR' })).toBe('-1,0 milhão')
+  })
+
+  it('pt-BR 1,1 milhões continua plural', () => {
+    expect(intWord(1_100_000, { locale: 'pt-BR' })).toBe('1,1 milhões')
+  })
+})

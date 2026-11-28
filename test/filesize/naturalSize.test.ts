@@ -98,3 +98,16 @@ describe('naturalSize', () => {
     })
   })
 })
+
+describe('naturalSize: bytes fracionários', () => {
+  it('trunca bytes fracionários como o humanize (%d)', () => {
+    expect(naturalSize(0.5, { locale: 'pt-BR' })).toBe('0 bytes')
+    expect(naturalSize(1.4, { locale: 'pt-BR' })).toBe('1 byte')
+    expect(naturalSize(1.4)).toBe('1 Byte')
+  })
+
+  it('GNU não agrupa milhar em bytes', () => {
+    expect(naturalSize(1000, { gnu: true })).toBe('1000B')
+    expect(naturalSize(1000, { gnu: true, locale: 'pt-BR' })).toBe('1000B')
+  })
+})

@@ -1,7 +1,8 @@
 import { resolveLocale } from '../defaults.js'
 import { getLocale } from '../i18n/registry.js'
 import type { LocaleId, TimeWords, UnitWords } from '../i18n/types.js'
-import { getNumberFormat, getPluralRules } from '../util/intl-cache.js'
+import { getNumberFormat } from '../util/intl-cache.js'
+import { isDisplayedOne } from '../util/plural.js'
 import { DAY, HOUR, MINUTE, MONTH, SECOND, WEEK, YEAR, toMilliseconds } from './duration.js'
 import type { Delta } from './duration.js'
 
@@ -101,20 +102,17 @@ export function preciseDelta(delta: Delta, opts: PreciseDeltaOptions = {}): stri
   parts.length = 0
   parts.push(...filtered)
 
-  const pluralRules = getPluralRules(locale)
   const integerFormatter = getNumberFormat(locale, { maximumFractionDigits: 0 })
+  const formatInteger = (n: number) => integerFormatter.format(n)
   const lastFormatter = opts.format ?? defaultFractionalFormat(locale)
 
   const rendered = parts.map((part, i) => {
     const words = unitWords(time, part.unit)
     const isLast = i === parts.length - 1
     const useLastFormat = isLast && !Number.isInteger(part.value)
-    const formatted = useLastFormat
-      ? lastFormatter(part.value)
-      : integerFormatter.format(part.value)
-    const category = pluralRules.select(part.value)
-    const noun = category === 'one' ? words.one : words.plural
-    return `${formatted} ${noun}`
+    const format = useLastFormat ? lastFormatter : formatInteger
+    const noun = isDisplayedOne(part.value, format) ? words.one : words.plural
+    return `${format(part.value)} ${noun}`
   })
 
   return joinList(rendered, time.separator, time.connector)

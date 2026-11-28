@@ -81,3 +81,26 @@ describe('preciseDelta', () => {
     })
   })
 })
+
+describe('preciseDelta: plural pelo valor exibido', () => {
+  it('pt-BR zero é plural', () => {
+    expect(preciseDelta(0, { locale: 'pt-BR' })).toBe('0 segundos')
+  })
+
+  it('pt-BR 1,5 minutos é plural', () => {
+    expect(preciseDelta({ seconds: 90 }, { locale: 'pt-BR', minimumUnit: 'minute' })).toBe(
+      '1,5 minutos',
+    )
+  })
+
+  it('pt-BR fração menor que 1 é plural', () => {
+    expect(preciseDelta({ seconds: 3633 }, { locale: 'pt-BR', suppress: ['second'] })).toBe(
+      '1 hora e 0,55 minutos',
+    )
+    expect(preciseDelta({ seconds: 0.5 }, { locale: 'pt-BR' })).toBe('0,5 segundos')
+  })
+
+  it('format custom que exibe 1 usa singular', () => {
+    expect(preciseDelta({ seconds: 1.2 }, { format: (n) => n.toFixed(0) })).toBe('1 second')
+  })
+})

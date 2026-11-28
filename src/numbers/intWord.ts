@@ -2,6 +2,7 @@ import { resolveLocale } from '../defaults.js'
 import { getLocale } from '../i18n/registry.js'
 import type { LocaleId } from '../i18n/types.js'
 import { getNumberFormat } from '../util/intl-cache.js'
+import { isDisplayedOne } from '../util/plural.js'
 
 export interface IntWordOptions {
   /** Locale a usar. Default: locale global de `setDefaultLocale`. */
@@ -40,10 +41,10 @@ export function intWord(value: number, opts: IntWordOptions = {}): string {
   const scaled = value / 10 ** scale.exponent
   const format = opts.format ?? defaultFormat(locale)
   const formatted = format(scaled)
-  // Pluralização de magnitude: usa "1 milhão" mas "1,5 milhões" (PT culto).
+  // Pluralização de magnitude: usa "1,0 milhão" mas "1,5 milhões" (PT culto).
   // Intl.PluralRules('pt-BR').select(1.5) === 'one' devolveria "milhão", então
-  // a regra é checar magnitude exata em vez de categoria CLDR.
-  const label = Math.abs(scaled) === 1 ? scale.one : scale.other
+  // a regra compara o texto exibido com o de 1 (1,04 exibe "1,0" → singular).
+  const label = isDisplayedOne(scaled, format) ? scale.one : scale.other
 
   return `${formatted} ${label}`
 }

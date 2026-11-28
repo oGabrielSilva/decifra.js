@@ -51,9 +51,11 @@ export function naturalSize(value: number, opts: NaturalSizeOptions = {}): strin
   const { byteWords } = getLocale(locale)
 
   if (absBytes < base) {
-    if (gnu) return `${integerFormatter.format(value)}B`
-    const word = absBytes === 1 ? byteWords.singular : byteWords.plural
-    return `${integerFormatter.format(value)} ${word}`
+    // Bytes são inteiros: trunca como o `%d` do humanize Python (1,4 → "1 byte").
+    const bytes = Math.trunc(value) || 0
+    if (gnu) return `${getNumberFormat(locale, { useGrouping: false }).format(bytes)}B`
+    const word = Math.abs(bytes) === 1 ? byteWords.singular : byteWords.plural
+    return `${integerFormatter.format(bytes)} ${word}`
   }
 
   let unit = base * base
