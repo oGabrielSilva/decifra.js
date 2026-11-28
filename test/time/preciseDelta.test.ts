@@ -104,3 +104,17 @@ describe('preciseDelta: plural pelo valor exibido', () => {
     expect(preciseDelta({ seconds: 1.2 }, { format: (n) => n.toFixed(0) })).toBe('1 second')
   })
 })
+
+describe('preciseDelta: arredondamento na fronteira de unidade', () => {
+  it('59,999 segundos vira 1 minuto', () => {
+    expect(preciseDelta({ seconds: 59.999 }, { locale: 'pt-BR' })).toBe('1 minuto')
+  })
+
+  it('1,001 segundo vira 1 second', () => {
+    expect(preciseDelta({ seconds: 1.001 })).toBe('1 second')
+  })
+
+  it('mantém 2 casas no último valor', () => {
+    expect(preciseDelta({ seconds: 61.234 })).toBe('1 minute and 1.23 seconds')
+  })
+})

@@ -102,3 +102,18 @@ describe('intWord: plural pelo valor exibido', () => {
     expect(intWord(1_100_000, { locale: 'pt-BR' })).toBe('1,1 milhões')
   })
 })
+
+describe('intWord: arredondamento na fronteira de escala', () => {
+  it('999.999 sobe para milhão', () => {
+    expect(intWord(999_999)).toBe('1.0 million')
+    expect(intWord(999_999, { locale: 'pt-BR' })).toBe('1,0 milhão')
+  })
+
+  it('999.950.000 sobe para bilhão', () => {
+    expect(intWord(999_950_000, { locale: 'pt-BR' })).toBe('1,0 bilhão')
+  })
+
+  it('999.940 continua em mil', () => {
+    expect(intWord(999_940, { locale: 'pt-BR' })).toBe('999,9 mil')
+  })
+})

@@ -40,16 +40,23 @@ export function naturalDelta(delta: Delta, opts: NaturalDeltaOptions = {}): stri
   // Zero exato sempre é "a moment", independente de minimumUnit.
   if (abs === 0) return time.moment
 
-  if (abs < SECOND) {
-    if (minimumUnit === 'milliseconds') {
-      return renderUnit(Math.round(abs), time.millisecond, locale)
+  // Cada unidade arredonda; quando o arredondamento atinge a unidade de cima
+  // (999,6 ms → 1000 ms, 59,6 s → 60 s), cai para a unidade seguinte.
+  if (abs < SECOND && minimumUnit !== 'seconds') {
+    const micros = Math.round(abs * 1000)
+    // Como o humanize: microssegundos só abaixo de 1 ms.
+    if (minimumUnit === 'microseconds' && micros < 1000) {
+      return renderUnit(micros, time.microsecond, locale)
     }
-    if (minimumUnit === 'microseconds') {
-      return renderUnit(Math.round(abs * 1000), time.microsecond, locale)
-    }
-    return time.moment
+    const millis = Math.round(abs)
+    if (millis < 1000) return renderUnit(millis, time.millisecond, locale)
   }
-  if (abs < MINUTE) return renderUnit(Math.round(abs / SECOND), time.second, locale)
+  if (abs < SECOND && minimumUnit === 'seconds') return time.moment
+  if (abs < MINUTE) {
+    const seconds = Math.round(abs / SECOND)
+    if (seconds < 60) return renderUnit(seconds, time.second, locale)
+    return renderUnit(1, time.minute, locale)
+  }
   if (abs < HOUR) return renderUnit(Math.floor(abs / MINUTE), time.minute, locale)
   if (abs < DAY) return renderUnit(Math.floor(abs / HOUR), time.hour, locale)
 
@@ -59,7 +66,8 @@ export function naturalDelta(delta: Delta, opts: NaturalDeltaOptions = {}): stri
   }
 
   if (abs < MONTH) return renderUnit(Math.floor(abs / DAY), time.day, locale)
-  if (abs < YEAR) return renderUnit(Math.floor(abs / MONTH), time.month, locale)
+  // 360–364 dias dariam "12 meses"; abaixo de um ano o teto é 11.
+  if (abs < YEAR) return renderUnit(Math.min(Math.floor(abs / MONTH), 11), time.month, locale)
   return renderUnit(Math.floor(abs / YEAR), time.year, locale)
 }
 

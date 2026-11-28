@@ -111,3 +111,21 @@ describe('naturalSize: bytes fracionários', () => {
     expect(naturalSize(1000, { gnu: true, locale: 'pt-BR' })).toBe('1000B')
   })
 })
+
+describe('naturalSize: arredondamento na fronteira de unidade', () => {
+  it('999.950 bytes vira 1,0 MB', () => {
+    expect(naturalSize(999_950, { locale: 'pt-BR' })).toBe('1,0 MB')
+  })
+
+  it('1.048.575 bytes binário vira 1,0 MiB', () => {
+    expect(naturalSize(1_048_575, { locale: 'pt-BR', binary: true })).toBe('1,0 MiB')
+  })
+
+  it('GNU também sobe de unidade', () => {
+    expect(naturalSize(1_048_575, { gnu: true })).toBe('1.0M')
+  })
+
+  it('última unidade não estoura', () => {
+    expect(naturalSize(1e27, { locale: 'pt-BR' })).toBe('1.000,0 YB')
+  })
+})

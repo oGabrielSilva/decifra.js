@@ -58,16 +58,18 @@ export function naturalSize(value: number, opts: NaturalSizeOptions = {}): strin
     return `${integerFormatter.format(bytes)} ${word}`
   }
 
-  let unit = base * base
-  for (const suffix of suffixes) {
-    if (absBytes < unit) {
-      const scaled = (value * base) / unit
+  let divisor = base
+  for (let i = 0; i < suffixes.length; i++) {
+    const scaled = value / divisor
+    const isLast = i === suffixes.length - 1
+    // Compara a mantissa já arredondada (1 casa): 999.950 bytes vira "1.0 MB",
+    // não "1000.0 kB".
+    if (isLast || Math.abs(Math.round(scaled * 10) / 10) < base) {
+      const suffix = suffixes[i]!
       return gnu ? `${format(scaled)}${suffix}` : `${format(scaled)} ${suffix}`
     }
-    unit *= base
+    divisor *= base
   }
-
-  const lastSuffix = suffixes[suffixes.length - 1]!
-  const scaled = (value * base) / (unit / base)
-  return gnu ? `${format(scaled)}${lastSuffix}` : `${format(scaled)} ${lastSuffix}`
+  /* v8 ignore next */
+  throw new Error('unreachable')
 }

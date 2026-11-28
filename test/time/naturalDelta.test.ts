@@ -107,3 +107,26 @@ describe('naturalDelta', () => {
     })
   })
 })
+
+describe('naturalDelta: arredondamento na fronteira de unidade', () => {
+  it('59,6 segundos vira um minuto', () => {
+    expect(naturalDelta({ seconds: 59.6 }, { locale: 'pt-BR' })).toBe('um minuto')
+  })
+
+  it('999,6 ms vira um segundo', () => {
+    expect(naturalDelta(999.6, { locale: 'pt-BR', minimumUnit: 'milliseconds' })).toBe(
+      'um segundo',
+    )
+  })
+
+  it('microseconds mostra milissegundos a partir de 1 ms (como humanize)', () => {
+    expect(naturalDelta(500, { minimumUnit: 'microseconds' })).toBe('500 milliseconds')
+    expect(naturalDelta(0.9996, { locale: 'pt-BR', minimumUnit: 'microseconds' })).toBe(
+      'um milissegundo',
+    )
+  })
+
+  it('menos de um ano nunca vira 12 meses', () => {
+    expect(naturalDelta({ days: 364 }, { locale: 'pt-BR' })).toBe('11 meses')
+  })
+})

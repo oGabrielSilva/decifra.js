@@ -32,11 +32,22 @@ export function intWord(value: number, opts: IntWordOptions = {}): string {
   if (abs < 1000) return String(value)
 
   const scales = getLocale(locale).intWordScales
-  let scale = scales[0]!
-  for (const candidate of scales) {
-    if (abs >= 10 ** candidate.exponent) scale = candidate
+  let index = 0
+  for (let i = 0; i < scales.length; i++) {
+    if (abs >= 10 ** scales[i]!.exponent) index = i
     else break
   }
+  // Se a mantissa arredondada (1 casa) chega a 1000, sobe para a próxima escala
+  // contígua: 999.999 vira "1.0 million" em vez de "1,000.0 thousand".
+  const next = scales[index + 1]
+  if (
+    next !== undefined &&
+    next.exponent === scales[index]!.exponent + 3 &&
+    Math.abs(Math.round((value / 10 ** scales[index]!.exponent) * 10) / 10) >= 1000
+  ) {
+    index++
+  }
+  const scale = scales[index]!
 
   const scaled = value / 10 ** scale.exponent
   const format = opts.format ?? defaultFormat(locale)
